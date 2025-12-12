@@ -1,57 +1,112 @@
-# 🚗 Simple Lucid Motors Policy Assistant
+# 🚗 Lucid Motors Policy Assistant
 
-A beginner-friendly AI assistant that answers questions about Lucid Motors policies using 4 specialized agents.
+A beginner-friendly AI assistant with **two different implementations** for answering questions about Lucid Motors policies.
 
-## What it does
+## 🎯 Two Versions Available
 
-- **Privacy Agent**: Answers questions about candidate privacy and data collection
-- **Charging Agent**: Answers questions about charging services and fees  
-- **Connectivity Agent**: Answers questions about connected car features
-- **Warranty Agent**: Answers questions about vehicle warranty coverage
+### 1. **Simple Version** (`simple_policy_assistant.py`)
+- Basic multi-agent system
+- Easy to understand for beginners
+- Direct question routing
+- Command-line interface
 
-## Quick Start (3 steps)
+### 2. **Advanced LangGraph Version** (`langgraph_policy_assistant.py`) ⭐️ NEW
+- Advanced multi-agent system using LangGraph
+- Visual workflow with 4 processing steps
+- State management between agents
+- Enhanced routing and confidence scoring
+- Memory and conversation tracking
 
-### 1. Install Python packages
+## 🚀 Quick Start
+
+### Install Dependencies
 ```bash
 pip install -r requirements.txt
 ```
 
-### 2. Add your OpenAI API key
-Create a file called `.env` and add:
+### Add Your OpenAI API Key
+Create a `.env` file:
 ```
 OPENAI_API_KEY=your_openai_api_key_here
 ```
 
-### 3. Run the assistant
+### Run the Assistant
+
+**Simple Version:**
 ```bash
-python simple_policy_assistant.py
+python3 simple_policy_assistant.py
 ```
 
-## What you need
+**LangGraph Version (Recommended):**
+```bash
+python3 langgraph_policy_assistant.py
+```
 
-- ✅ Python 3.7 or newer
-- ✅ OpenAI API key (get one at platform.openai.com)
-- ✅ Your 4 PDF policy documents (already included)
+## 🤖 How the LangGraph System Works
 
-## Sample Questions
+The LangGraph version processes questions through a 4-step workflow:
 
-**Privacy**: "What personal information does Lucid Motors collect?"
-**Charging**: "What are the charging fees?"
-**Connectivity**: "What connectivity services are available?"
+1. **🔍 Analyze Question** - AI analyzes the question topic and intent
+2. **🧭 Route to Agent** - Selects the best specialist agent with confidence scoring
+3. **💭 Generate Answer** - Selected agent searches knowledge and creates answer
+4. **🎁 Finalize Response** - Formats result with metadata and sources
+
+## 📋 Available Agents
+
+- **🔒 Privacy Agent** - Candidate privacy and data collection policies
+- **🔋 Charging Agent** - Charging services, fees, and equipment policies  
+- **📶 Connectivity Agent** - Connected vehicle services and digital features
+- **🛡️ Warranty Agent** - Vehicle warranty coverage and claims
+
+## 💡 Sample Questions
+
+**Privacy**: "What personal information does Lucid Motors collect?"  
+**Charging**: "What are the charging fees?"  
+**Connectivity**: "What connectivity services are available?"  
 **Warranty**: "What does the warranty cover?"
 
-## Files in this folder
+## 🛠️ Technical Features
 
-- `simple_policy_assistant.py` - The main program (run this!)
-- `requirements.txt` - List of Python packages needed
-- `.env` - Your OpenAI API key (you create this)
-- `*.pdf` - The 4 Lucid Motors policy documents
+### LangGraph Advantages
+- **State Management** - Tracks information flow between processing steps
+- **Memory** - Remembers conversation context
+- **Workflow Visualization** - Clear step-by-step processing
+- **Error Handling** - Robust error recovery at each step
+- **Confidence Scoring** - Shows how confident the routing decision is
 
-## How it works
+### Simple Version Benefits
+- **Beginner Friendly** - Easier to understand code structure
+- **Lightweight** - Fewer dependencies
+- **Direct Processing** - Straightforward question → answer flow
 
-1. Reads your PDF policy documents
-2. Creates specialized AI agents for each policy type
-3. Routes your questions to the right agent
-4. Gives you answers with source references
+## 📁 Files Structure
 
-That's it! Simple and powerful. 🎉
+```
+├── simple_policy_assistant.py      # Simple version
+├── langgraph_policy_assistant.py   # LangGraph version  
+├── requirements.txt                # Python dependencies
+├── README.md                       # This documentation
+├── .env                           # Your API key (you create this)
+└── *.pdf                         # Policy documents (4 files)
+```
+
+## 🎉 Features Comparison
+
+| Feature | Simple Version | LangGraph Version |
+|---------|---------------|-------------------|
+| Multi-Agent Routing | ✅ | ✅ |
+| PDF Processing | ✅ | ✅ |
+| Question Analysis | Basic | Advanced |
+| Confidence Scoring | No | ✅ |
+| State Management | No | ✅ |
+| Memory | No | ✅ |
+| Workflow Steps | 1 | 4 |
+| Error Recovery | Basic | Advanced |
+| Beginner Friendly | ⭐️⭐️⭐️ | ⭐️⭐️ |
+| Advanced Features | ⭐️ | ⭐️⭐️⭐️ |
+
+## 🚀 Get Started
+
+Try both versions and see which one you prefer! The LangGraph version provides more detailed insights into how your questions are processed, while the simple version is great for learning the basics.
+
+**Start with:** `python3 langgraph_policy_assistant.py`
